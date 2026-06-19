@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me perdonas?</title>
+    <style>
+    html {
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+    *, *:before, *:after {
+        box-sizing: inherit;
+    }
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #ffeef2; 
+        font-family: 'Segoe UI', Arial, sans-serif;
+        overflow-x: hidden;
+        transition: background-color 0.5s ease;
+    }
+    
+    .card {
+        background-color: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+        padding: 25px;
+        width: 90%;
+        max-width: 380px;
+        text-align: center;
+        border: 2px solid #ffdde4;
+        transition: all 0.5s ease;
+    }
+
+    .media-box {
+        width: 100%;
+        position: relative;
+        padding-bottom: 100%;
+        height: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .media-box iframe, .media-box img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 16px;
+        object-fit: cover;
+    }
+
+    h1#question {
+        font-size: 1.5em;
+        color: #444444;
+        margin: 0 0 20px 0;
+        word-break: break-word;
+        line-height: 1.4;
+        padding: 10px;
+        transition: all 0.5s ease;
+    }
+
+    .text-highlight {
+        background-color: #ffe1e9;
+        border: 2px dashed #ff9ebb;
+        border-radius: 16px;
+        color: #d6336c !important;
+        font-size: 1.3em !important;
+        font-weight: bold;
+        padding: 15px !important;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+        max-width: 280px;
+        padding: 12px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 14px;
+        border: none;
+        transition: all 0.2s ease;
+    }
+
+    #siBtn {
+        background-color: #ff8fa3; 
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 143, 163, 0.3);
+    }
+
+    #noBtn {
+        background-color: #e8e8e8;
+        color: #666666;
+    }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div class="media-box" id="mediaContainer">
+            <!-- Video inicial de Streamable -->
+            <iframe id="videoPlayer" src="https://streamable.com/e/7zs8a4?autoplay=1&nocontrols=1" allow="autoplay"></iframe>
+        </div>
+        
+        <h1 id="question">¿Me perdonas? 🙏🏻</h1>
+
+        <div class="btn-container">
+            <button id="siBtn">Sí</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+    let noButtonState = 0;
+    let siScale = 1;
+    let siPaddingY = 12;
+    let siFontSize = 1;
+
+    const questionText = document.getElementById('question');
+    const siBtn = document.getElementById('siBtn');
+    const noBtn = document.getElementById('noBtn');
+    const mediaContainer = document.getElementById('mediaContainer');
+    const mainCard = document.getElementById('mainCard');
+    const bodyBg = document.body;
+
+    siBtn.addEventListener('click', function() {
+        questionText.innerHTML = "Sabías que me perdonarias gracias ahora si estaré más tranquilo XD se te ama";
+        questionText.classList.add('text-highlight');
+
+        // Imagen de Hello Kitty asignada al presionar "Sí"
+        mediaContainer.innerHTML = '<img src="https://i.postimg.cc/nhyn8xqm/kitty.jpg" alt="Hello Kitty">';
+
+        bodyBg.style.backgroundColor = "#ffccd5";
+        mainCard.style.borderColor = "#ff8fa3";
+        mainCard.style.boxShadow = "0 15px 35px rgba(214, 51, 108, 0.25)";
+
+        siBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+    });
+
+    noBtn.addEventListener('click', function() {
+        siScale += 0.2;
+        siFontSize += 0.15;
+        siPaddingY += 4;
+        
+        siBtn.style.transform = `scale(${siScale})`;
+        siBtn.style.fontSize = `${siFontSize}em`;
+        siBtn.style.padding = `${siPaddingY}px 12px`;
+
+        switch (noButtonState) {
+            case 0:
+                questionText.innerHTML = "¿por favor perdóname si ?";
+                // Clic 1: Imagen del gato tierno
+                mediaContainer.innerHTML = '<img src="https://i.postimg.cc/3JRdZKK4/kawaii.jpg" alt="Gatito">';
+                noButtonState++;
+                break;
+
+            case 1:
+                questionText.innerHTML = "Lucia shi por favor no lo intentaré de nuevo";
+                // Clic 2: Imagen de L
+                mediaContainer.innerHTML = '<img src="https://i.postimg.cc/KcQd2bt4/Screenshot-2026-04-02-14-13-02-771-com-zhiliaoapp-musically-edit.jpg" alt="L">';
+                noButtonState++;
+                break;
+
+            case 2:
+                questionText.innerHTML = "¡Por favooor, Lucía! 🥺";
+                // Clic 3: Imagen de Denji
+                mediaContainer.innerHTML = '<img src="https://i.postimg.cc/s2FLcgRG/Denji-(1).jpg" alt="Denji">';
+                noButtonState++;
+                break;
+
+            default:
+                // Si sigue presionando "No", mantiene la imagen de Denji
+                questionText.innerHTML = "¡Por favooor, Lucía! 🥺";
+                mediaContainer.innerHTML = '<img src="https://i.postimg.cc/s2FLcgRG/Denji-(1).jpg" alt="Denji">';
+                break;
+        }
+    });
+    </script>
+</body>
+</html>
